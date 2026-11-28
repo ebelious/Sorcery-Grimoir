@@ -2,7 +2,7 @@
  "lang": "ko",
  "rules": 2,
  "source_updated": "2026-08-28T18:23:54.334Z",
- "count": 2724,
+ "count": 2725,
  "of": 2725,
  "t": {
   "10.10d5e2b0": "교체되는 Site는 Banished돼요.",
@@ -1392,6 +1392,7 @@
   "3m.73c0e316": "Artifact가 Animate되면 Minion이 되므로 Carry될 수 없어요. 조종권은 Grösse Poltergeist의 조종자가 가져요.",
   "3m.819a199b": "Artifact에는 Characteristics, 구체적으로 <term>artifact characteristics</term>가 있으며, 게임의 여섯 가지 Card Type 중 하나예요.",
   "3m.966e7fe6": "• Special Ability: 각 카드에 적힌 카드 텍스트이거나, 다른 효과로 부여된 텍스트예요. 예: <card>Black Obelisk</card>.",
+  "3m.ab83db5a": "Realm에 giant meteor가 떨어지고 있어요! 위쪽과 <term>below</term> 모두에 damages를 줘요. surface, underwater, underground 전부 해당돼요!",
   "3m.da88014e": "• Unit이 0 Damage를 받으면 실제로는 어떤 Damage도 받지 않은 거예요. Damage를 찾는 Trigger는 만족되지 않아요.",
   "3n.1e9e146f": "Bottomless Pit Ability가 처리돼요. Apprentice Wizard를 Kill하려 하지만, Apprentice Wizard는 이미 죽었으므로 실패해요.",
   "3n.2ada889d": "아니요. 앞으로 갔다가 뒤로 돌아오도록 선택할 수는 있지만, Enemy는 경로상에 있거나 없거나 둘 중 하나예요. 한 번보다 더 많이 Strike되지는 않아요.",
