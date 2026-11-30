@@ -85,11 +85,28 @@ const RESULT_TIMEOUT_MS = 15000;
 const PROMO_SETS = [
   { slug: 'arthurian-legends-promo', name: 'Arthurian Legends Promo' },
   { slug: 'dust-reward-promos',      name: 'Dust Reward Promos' },
-  // TCGPlayer's third Sorcery promo set (4 products: the Welcome Kit's Apprentice Wizard and
-  // Grandmaster Wizard, each standard and foil). Its slug follows the other two's form; the run log's
-  // 'Promo set "Welcome Kit Promos": N tiles' line confirms it -- 0 would mean the slug is wrong.
+  // TCGPlayer's third Sorcery promo set (4 products: the Store Welcome Kit's Appurrentice Wizard and
+  // Grandmeowster Wizard, each non-foil and foil -- see PROMO_NAME_OF). Its slug follows the other
+  // two's form; the run log's 'Promo set "Welcome Kit Promos": N tiles' line confirms it -- 0 would
+  // mean the slug is wrong.
   { slug: 'welcome-kit-promos',      name: 'Welcome Kit Promos' }
 ];
+
+// Promos TCGPlayer lists under a name of their own rather than the card's. The Store Welcome Kit's
+// two cat promos are Apprentice Wizard and Grandmaster Wizard as cards, but "Appurrentice Wizard"
+// and "Grandmeowster Wizard" by name (sorcerytcg.com/welcomekit) -- so a search for the card's name
+// never finds them, and only the Welcome Kit Promos set page carries them. Their prices are filed
+// under the card they are, with TCGPlayer's own name kept beside them (tcgName). Compared with case,
+// spaces and punctuation ignored; "Apurrentice" is a spelling some shops use.
+const PROMO_NAME_OF = {
+  appurrenticewizard: 'Apprentice Wizard',
+  apurrenticewizard: 'Apprentice Wizard',
+  grandmeowsterwizard: 'Grandmaster Wizard'
+};
+function promoCardName(name) {
+  const k = (name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return PROMO_NAME_OF[k] || name;
+}
 const PROMO_MAX_PAGES = 10;
 
 function keyFor(name) {
@@ -382,9 +399,14 @@ async function main() {
   for (const ps of PROMO_SETS) {
     try {
       const all = await scrapePromoSet(page, ps.slug, ps.name);
+      all.forEach((pe) => { const cn = promoCardName(pe.name); if (cn !== pe.name) { pe.tcgName = pe.name; pe.name = cn; } });
       const promoEntries = all.filter((pe) => isSorceryTitle(pe.name, cardNames));
+      // what was left out is named, so a promo of TCGPlayer's own name that is not yet in
+      // PROMO_NAME_OF shows up in the log instead of going missing without a word
+      const leftOut = [...new Set(all.filter((pe) => !isSorceryTitle(pe.name, cardNames)).map((pe) => pe.name))];
       console.log('Promo set "' + ps.name + '": ' + promoEntries.length + ' tiles' +
-        (all.length !== promoEntries.length ? ' (' + (all.length - promoEntries.length) + ' other tiles on the page left out)' : ''));
+        (leftOut.length ? ' (' + (all.length - promoEntries.length) + ' other tiles on the page left out: ' + leftOut.slice(0, 40).join(' | ') + ')' : ''));
+      promoEntries.filter((pe) => pe.tcgName).forEach((pe) => console.log('   "' + pe.tcgName + (pe.finish === 'Foil' ? ' (Foil)' : '') + '" priced as ' + pe.name + ' (' + pe.finish + ')'));
       promoEntries.forEach((pe) => {
         const key = keyFor(pe.name);
         let entry = results[key];
@@ -394,9 +416,11 @@ async function main() {
         }
         if (!Array.isArray(entry.prints)) entry.prints = [];
         entry.prints = entry.prints.filter((x) => !(x.set === ps.name && (x.finish || '') === (pe.finish || '')));
-        entry.prints.push({ set: pe.set, finish: pe.finish,
+        const row = { set: pe.set, finish: pe.finish,
           marketPrice: pe.marketPrice, marketPriceText: pe.marketPriceText,
-          listingPrice: pe.listingPrice, listingPriceText: pe.listingPriceText });
+          listingPrice: pe.listingPrice, listingPriceText: pe.listingPriceText };
+        if (pe.tcgName) row.tcgName = pe.tcgName;
+        entry.prints.push(row);
       });
     } catch (e) {
       console.warn('Promo set "' + ps.name + '" failed:', e.message);
