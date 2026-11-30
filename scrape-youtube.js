@@ -25,6 +25,7 @@ const CHANNELS = [
   { n: 'Roaring Turkey',       cid: 'UCcS-iAfvSn1Dub-fpTCFASQ' },
   { n: 'Rose City Sorcery',    cid: 'UCimrNJ_NPy_eb2_Bao7Vpkg' },
   { n: 'Rule 0',               cid: 'UChAaQFWTJbRYMGjiJJKg1TQ' },
+  { n: 'Sorcery News Network', cid: 'UC1QkGf9Zd3tL-sNrEiHd70g' },
   { n: 'Sorcery TCG',          cid: 'UCqmv-SKT0_SO5FbP3vGZ_uQ' },
   { n: 'SRCCompanion',         cid: 'UCN4rG0Cwc8pTdqet0zB96lg' },
   { n: 'The Assorted Animals', cid: 'UCaO-qqRZVlaGvF5AE0EmbNg' },
