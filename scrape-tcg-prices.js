@@ -84,12 +84,29 @@ const RESULT_TIMEOUT_MS = 15000;
 // unreliable). Add more { slug, name } here as new promo sets appear.
 const PROMO_SETS = [
   { slug: 'arthurian-legends-promo', name: 'Arthurian Legends Promo' },
-  { slug: 'dust-reward-promos',      name: 'Dust Reward Promos' }
+  { slug: 'dust-reward-promos',      name: 'Dust Reward Promos' },
+  // TCGPlayer's third Sorcery promo set (4 products: the Welcome Kit's Apprentice Wizard and
+  // Grandmaster Wizard, each standard and foil). Its slug follows the other two's form; the run log's
+  // 'Promo set "Welcome Kit Promos": N tiles' line confirms it -- 0 would mean the slug is wrong.
+  { slug: 'welcome-kit-promos',      name: 'Welcome Kit Promos' }
 ];
 const PROMO_MAX_PAGES = 10;
 
 function keyFor(name) {
   return name.trim().toLowerCase();
+}
+
+// A promo set's page also carries tiles that are not in the set at all -- other games' products
+// (Pokemon, Yu-Gi-Oh!, Magic) that were being filed as Sorcery promos, the same twenty under every
+// promo set. A tile belongs only if its title is a Sorcery card's name, alone or with TCGPlayer's
+// tag after it: "Sir Lancelot (Team Covenant)", "Foot Soldier (River)".
+const TAGGED = /^(.*?)\s*\(([^()]*)\)\s*$/;
+function isSorceryTitle(name, cardNames) {
+  const n = (name || '').trim().toLowerCase();
+  if (!n) return false;
+  if (cardNames.has(n)) return true;
+  const m = TAGGED.exec(n);
+  return !!(m && cardNames.has(m[1].trim()));
 }
 
 function parsePrice(text) {
@@ -350,10 +367,24 @@ async function main() {
     const e = results[k];
     if (e && Array.isArray(e.prints)) e.prints = e.prints.filter((x) => !/promo/i.test(x.set || ''));
   });
+  const cardNames = new Set(cards.map((c) => (c.n || '').trim().toLowerCase()).filter(Boolean));
+  // Earlier runs left other games' products in the file as entries of their own. With their
+  // promo rows gone (just above) they hold nothing -- not found, no printings -- and are no card's,
+  // so they are taken out.
+  let strays = 0;
+  Object.keys(results).forEach((k) => {
+    const e = results[k];
+    if (isSorceryTitle(k, cardNames)) return;
+    if (e && (e.found || (Array.isArray(e.prints) && e.prints.length))) return;
+    delete results[k]; strays++;
+  });
+  if (strays) console.log('Removed ' + strays + ' entries that are no Sorcery card (other games\' products from earlier promo passes).');
   for (const ps of PROMO_SETS) {
     try {
-      const promoEntries = await scrapePromoSet(page, ps.slug, ps.name);
-      console.log('Promo set "' + ps.name + '": ' + promoEntries.length + ' tiles');
+      const all = await scrapePromoSet(page, ps.slug, ps.name);
+      const promoEntries = all.filter((pe) => isSorceryTitle(pe.name, cardNames));
+      console.log('Promo set "' + ps.name + '": ' + promoEntries.length + ' tiles' +
+        (all.length !== promoEntries.length ? ' (' + (all.length - promoEntries.length) + ' other tiles on the page left out)' : ''));
       promoEntries.forEach((pe) => {
         const key = keyFor(pe.name);
         let entry = results[key];
