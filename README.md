@@ -43,7 +43,7 @@ This is **Sorcery - Grimoir**, a Contested Realm Companion application for the s
 This app was designed for readability and minimal feel which can also be customized to your liking 
 
 
-## Click Here to Launch The App: [Sorcery Grimoir](https://ebelious.github.io/Sorcery-Grimoir/)
+## [Google Play link](https://play.google.com/store/apps/details?id=io.github.ebelious.twa)
 
 
 ## Features
@@ -65,16 +65,3 @@ This app was designed for readability and minimal feel which can also be customi
 **Working on getting this to a stable version where it is worthy of a release on Google Play Store. Send me a DM in Discord to get Google Play Closed Testing access**
 
 Any issues with bugs, or want feature requests, submit in the Discord channel or here in the Issues on Github
-
-## Install App to your phone (PWA).
-There are two ways to accomplish this:<br>
-    Option 1:  [Sorcery-Grimoir](https://ebelious.github.io/Sorcery-Grimoir/) > Menu > settings > Theme > Install As App <br>
-    Option 2: Menu in browser > Add to Home screen, Install or Install as App <br>
-
-# Important Info
-
-**Don't lose your Data!** 
-To have persistent **Card, Deck and App Data**, you need to **export a Backup** or **Export decks**, as clearing browser cache and history will clear all data. You can also store the decks on [Cuiosa](https://curiosa.io/) and import using the deck name or URL
-
-
-
