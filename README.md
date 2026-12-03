@@ -53,7 +53,7 @@ This app was designed for readability and minimal feel which can also be customi
 - Integrated dice rolling with standard die sizes and also an option for custom number of sides (Harbinger with Double Dragon mat)
 - All Cards with attached FAQ and Codex for easily understanding how each card is played
 - Expandable text/images for individuals with poor eyes 
-- Direct card links to TCGPlayer to assess card value to make fair trades or make purchasing faster
+- Direct card links to TCGplayer to assess card value to make fair trades or make purchasing faster
 - All of the amazing artists have the links to see their awesome work in their own menu and linked on every card
 - Allows adding, importing and exporting collections, Decks via csv files or Curiosa Deck Links
 - Theme the app by color, button options,background images, etc.. 
