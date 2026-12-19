@@ -1,11 +1,341 @@
 {
-  "updated": "2026-12-18T21:24:03.218Z",
+  "updated": "2026-12-19T02:56:03.184Z",
   "source": "https://curiosa.io/decks",
   "decks": [
     {
       "name": "New Deck",
       "author": "",
       "url": "https://curiosa.io/decks/create",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Witch - Lava",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxttg98z000q08l8smq47exb",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Mischief Control",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmx966dmp000o08jtf4tf3wh6",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Elementalist Town",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxr181du00ce08lbu7wht908",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Imposter - Air/Earth",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxtkniol009o08jpy8b9rujf",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Witch - Air",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmwid8lom005u09jmkhbljl27",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View extreme aggression",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmop6za9e004c04jytvptizwg",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Gators Lemon Pepper Steppers",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmwgl6lat007r09l2gnvo3xiq",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Smoke archiburn 7.00.",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxgqwv4x00l909laj4k1zqob",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Fresh Heir",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxlb71ws006908jxctzkgtyr",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Baldy Stare",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxtpu33t000e08l28beubmxi",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Ice Cold Killer",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmuxhsdam000006mqvx4rh7us",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View The Battlemaster - Cornerstone",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxkxorxl004r09jtkh22cgdc",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View chudterrorgator",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxgsf7r0000208l5xibc0etv",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Angel Savant",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmq5va4xv004804jm8az75drh",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Guerrilla Warfare",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmufz4tsq000g0agmi8pw4awl",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Interrogator Aggro",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmtzvx95j00050agmbp2oweo8",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View chudclad (updated)",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmvsq6fd2009p08lcplo1fkk5",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View GeORostO",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxrhku6m002b08i9k9aug06j",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Northman Undead",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxtn3blx00ce08jpl19720n5",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Necro-Earth",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmou4ofzi00dn04l533aoatg6",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Char Enchantress",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmsy2qymm00df04jzby4z4zgy",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View ♰ Latria ♰ Deus Vult",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmwyv4prn005008jvpao2t6g6",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Frost Mage Custom",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxdntzxs005r09l8xlncy5vx",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Grenade!",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxr1hvf700h209lac9mbjahu",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Gridlord",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmwgm3w9w000102qi4ezpue8q",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Savior Just for Fun",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmvpvfn29005c08l6y8nfbxl7",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Realm Walker's Gambit",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxcwaak5008708l5xfsrwynm",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Bogmother's Curse",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmx851vn0007808l5tx4x7ur7",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View archey good times",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmxtj3qbw003q08l8y0a1n5wa",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View 8 mass 🧂 Elemental Site Denial",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmgwd1jaq0013lc0424qq7zfq",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View charged air fire v1",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmqjx7toc008z04jq1dnzo876",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Sjaelstrom",
+      "author": "",
+      "url": "https://curiosa.io/decks/cmto6y6y600000agm2x6llo3t",
+      "format": "",
+      "timestamp": null,
+      "views": null,
+      "elements": [],
+      "avatar": ""
+    },
+    {
+      "name": "View Notawolf",
+      "author": "",
+      "url": "https://curiosa.io/decks/cml1bds30002k04kyuxd0mx6s",
       "format": "",
       "timestamp": null,
       "views": null,
@@ -43,16 +373,6 @@
       "avatar": ""
     },
     {
-      "name": "View Elementalist Town",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxr181du00ce08lbu7wht908",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
       "name": "View Speaking of Death 🌪️🔥 60/30",
       "author": "",
       "url": "https://curiosa.io/decks/cm5p1pnb0000ul803cvcib8kx",
@@ -66,16 +386,6 @@
       "name": "View Of Trolls and Men",
       "author": "",
       "url": "https://curiosa.io/decks/cmoxsccb8009004l1du2b64os",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View 8 mass 🧂 Elemental Site Denial",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmgwd1jaq0013lc0424qq7zfq",
       "format": "",
       "timestamp": null,
       "views": null,
@@ -116,16 +426,6 @@
       "name": "View Born Again",
       "author": "",
       "url": "https://curiosa.io/decks/cmv8csqzq000q02p4cksukbsp",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View GeORostO",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxrhku6m002b08i9k9aug06j",
       "format": "",
       "timestamp": null,
       "views": null,
@@ -296,306 +596,6 @@
       "name": "View Avatar of Air - Stormborne Legion",
       "author": "",
       "url": "https://curiosa.io/decks/cmxhomfyd006a08l82vvjh8xf",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Fresh Heir",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxlb71ws006908jxctzkgtyr",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Savior – The Uprising",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmwmes6jl003z08jwfyttcujx",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View KorT for cornerstone Cremos 19/12",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt85osm001t08jj1oheups8",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View proxy",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt8gtex003p09jsl8rjf0eg",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Sjaelstrom",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmto6y6y600000agm2x6llo3t",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Dank Brawlers",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmomw112900jw04jxmuw75ghj",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View ALL THEY ARE IS DUST IN THE WIND",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxqbtqde00m708l2klqyg8kg",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View I am the Earth",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmvsbmid9006d09iik9uekbio",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Lavamancer",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt590rc00fz08jtgai703s6",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Blood Fire Death",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmx5w86tq000908lbavztpj1a",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Evil DS",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt4lcvv00f108jtbk54ix1p",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View monstrous water",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt3pi6w000d08js4ez98r3i",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Yellomentalist",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmn83io9h00bo04ic9rqguoaq",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Red Roiding Hood",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxsxn5iy009908l559l2yd5a",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View E/F site destruction control",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxq35is500hv08jshcxslayi",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View midrange earth&air",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt2qapu00eu08k0v2qbvm7t",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View BUSCO",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmr8e57qf006e04jvtlxm2mgy",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View evil battalion",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxt1fvo2001508l35mmb8y58",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View The Neverending Story 🦄 Geomancer",
-      "author": "",
-      "url": "https://curiosa.io/decks/cm9olvh3h000njj0338f8cxn9",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Dr. Orpheus and Friends",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmsdd2x4500020ajawyywxk2y",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Gators Lemon Pepper Steppers",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmwgl6lat007r09l2gnvo3xiq",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Skywalker",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxba8cuz00b209l9y2jiiboq",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Elemental Cities",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmj0c91j83cqn1rfpsjb3cnzh",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Lava Interrogator Aggro",
-      "author": "",
-      "url": "https://curiosa.io/decks/cm6d855hn000fld03urhbvmbm",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View THE CRIMSON MASQUERADE - Cornerstone Milan 2026",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmk17q9df0evp2ofpuer1lho4",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View WTB",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmw9r3vqy00et08l8f3g7cktq",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View SPLASHHH/splash",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmu70xgke000r0agmu4ven5kz",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Portal Spawns",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmw22gb4e00bj08k1pt050bsf",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View Grenade!",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmxr1hvf700h209lac9mbjahu",
-      "format": "",
-      "timestamp": null,
-      "views": null,
-      "elements": [],
-      "avatar": ""
-    },
-    {
-      "name": "View ♰ Latria ♰ Deus Vult",
-      "author": "",
-      "url": "https://curiosa.io/decks/cmwyv4prn005008jvpao2t6g6",
       "format": "",
       "timestamp": null,
       "views": null,
