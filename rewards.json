@@ -1,7 +1,29 @@
 {
-  "updated": "2026-12-21T14:13:32.091Z",
-  "total": 28,
+  "updated": "2026-12-21T19:06:42.208Z",
+  "total": 30,
   "rewards": [
+    {
+      "name": "Holiday Gnome Hollows (foil)",
+      "points": 1200,
+      "image": "https://okxleekxriptfrdarxdq.supabase.co/storage/v1/render/image/public/images/games/SOR/DSCF9305.png?width=600&quality=100&resize=contain",
+      "url": "https://www.teamcovenant.com/games/sorcery-tcg?category=Dust",
+      "soldOut": false,
+      "slug": "",
+      "sku": "SOR-DUS-039",
+      "limit": 1,
+      "created": "2026-12-17T20:46:14.144266+00:00"
+    },
+    {
+      "name": "Holiday Toolbox (Foil)",
+      "points": 1200,
+      "image": "https://okxleekxriptfrdarxdq.supabase.co/storage/v1/render/image/public/images/games/SOR/DSCF9342.png?width=600&quality=100&resize=contain",
+      "url": "https://www.teamcovenant.com/games/sorcery-tcg?category=Dust",
+      "soldOut": false,
+      "slug": "",
+      "sku": "SOR-DUS-038",
+      "limit": 1,
+      "created": "2026-12-17T20:41:32.475099+00:00"
+    },
     {
       "name": "Playmat - Primordial Spring",
       "points": 800,
