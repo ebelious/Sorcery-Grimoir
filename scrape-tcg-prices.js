@@ -113,6 +113,36 @@ function keyFor(name) {
   return name.trim().toLowerCase();
 }
 
+/* A title or a name as it is compared: case, accents and curly quotes set aside, so "Älvalinne Dryads" is the
+   same card whether TCGplayer writes it so or "Alvalinne Dryads" (the app's own search compares them alike). */
+function foldName(s) {
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"')
+    .toLowerCase().replace(/\s+/g, ' ').trim();
+}
+/* A set's name as it is compared, the app's _normSet: letters and digits only ("Frost Mage vs Lavamancer" is
+   the card data's "Frost Mage Vs. Lavamancer"). */
+function normSet(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+/* The Sorcery sets, from the card data's own printings (its "Promo" aside: promos are priced by the promo-set
+   pass below). A tile of any other set is another game's product. Filled in main(). */
+let SORCERY_SETS = new Set();
+/* What was set aside over the run, for the log: other games' tiles, and cards with no Sorcery tile at all */
+const OTHER_GAMES = { tiles: 0, cards: [], sets: {} };
+/* A tile's title read against the card's name: its kind (TCGplayer's bracketed suffix -- the same reading as the
+   app's _tcgParseSearch), or null when it is another card. */
+function titleKind(title, cardName) {
+  const t = foldName(title), n = foldName(cardName);
+  if (t === n) return 'Normal';
+  if (t.indexOf(n) !== 0) return null;
+  const rest = t.slice(n.length).replace(/[^a-z]/g, '');
+  if (rest === 'foil') return 'Foil';
+  if (rest === 'boxtopper') return 'Box Topper';
+  if (rest === 'boxtopperfoil' || rest === 'foilboxtopper') return 'Box Topper Foil';
+  return null;
+}
+
 // A promo set's page also carries tiles that are not in the set at all -- other games' products
 // (Pokemon, Yu-Gi-Oh!, Magic) that were being filed as Sorcery promos, the same twenty under every
 // promo set. A tile belongs only if its title is a Sorcery card's name, alone or with TCGPlayer's
@@ -171,7 +201,12 @@ function priceFromTile(tile) {
 }
 
 async function scrapeOne(page, cardName) {
-  const url = 'https://www.tcgplayer.com/search/sorcery-contested-realm/product?q=' + encodeURIComponent(cardName) + '&view=grid';
+  /* productLineName, as the promo pass's pages have it: the search alone is not kept to Sorcery, and other games'
+     cards of the same name filled the 24 tiles of the results' page -- in the 2026-12-30 file a third of the price
+     rows were theirs (Fireball's 24 were all Magic, Yu-Gi-Oh! and others), and 92 cards (Aino, Bedrock, Frog ...)
+     had no Sorcery tile on the page at all. */
+  const url = 'https://www.tcgplayer.com/search/sorcery-contested-realm/product?productLineName=sorcery-contested-realm&q=' +
+    encodeURIComponent(cardName) + '&view=grid';
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await page.waitForSelector('.product-card__product', { timeout: RESULT_TIMEOUT_MS }).catch(() => {});
 
@@ -226,25 +261,31 @@ async function scrapeOne(page, cardName) {
     })
   );
 
-  const targetLower = cardName.toLowerCase();
-  const foilLower = (cardName + ' (Foil)').toLowerCase();
+  /* Only this card's tiles of a Sorcery set: another game's card of the same name is not this card, whatever
+     its title (a promo tile's set text is unreliable, and promos are priced from their own pages below). */
+  const mine = tiles.filter((t) => {
+    const kind = titleKind(t.title, cardName);
+    if (!kind) return false;
+    if (/promo/i.test(t.set || '') || SORCERY_SETS.has(normSet(t.set))) { t.kind = kind; return true; }
+    OTHER_GAMES.tiles++;
+    OTHER_GAMES.sets[t.set || '(none)'] = (OTHER_GAMES.sets[t.set || '(none)'] || 0) + 1;
+    return false;
+  });
+  if (!mine.length) OTHER_GAMES.cards.push(cardName);
 
-  // Non-foil tile: exact title match (this naturally excludes the foil tile,
-  // whose title ends in " (Foil)"). Foil tile: exact "<name> (Foil)" match.
-  const match = tiles.find((t) => t.title.toLowerCase() === targetLower);
-  const foilMatch = tiles.find((t) => t.title.toLowerCase() === foilLower);
+  // Non-foil tile: its exact title. Foil tile: "<name> (Foil)". Of this card's own tiles only.
+  const match = mine.find((t) => t.kind === 'Normal');
+  const foilMatch = mine.find((t) => t.kind === 'Foil');
 
-  // Per-printing prices: every tile belonging to THIS card (title equals the
-  // name, with or without a " (Foil)" suffix), one entry per set + finish. A
-  // promo/printing that isn't listed on TCGPlayer simply won't appear here, so
-  // the app shows no price for it.
-  const prints = tiles
-    .filter((t) => t.title.toLowerCase().replace(/\s*\(foil\)\s*$/, '').trim() === targetLower)
+  // Per-printing prices: every tile belonging to THIS card, one entry per set and finish -- Normal, Foil, and
+  // its box toppers ("Box Topper", "Box Topper Foil"), which the app prices only as the topper they are. A
+  // printing that isn't listed on TCGPlayer simply won't appear here, so the app shows no price for it.
+  const prints = mine
     .map((t) => {
       const p = priceFromTile(t);
       return {
         set: t.set || '',
-        finish: /\(foil\)\s*$/i.test(t.title) ? 'Foil' : 'Normal',
+        finish: t.kind,
         rarity: t.rarity || '',
         marketPrice: p.marketPrice,
         marketPriceText: p.marketPriceText,
@@ -339,6 +380,10 @@ async function main() {
     console.error('cards.json has no cards -- nothing to scrape.');
     process.exit(1);
   }
+  cards.forEach((c) => (Array.isArray(c.prints) ? c.prints : []).forEach((pr) => {
+    if (pr && pr.set && !/promo/i.test(pr.set)) SORCERY_SETS.add(normSet(pr.set));
+  }));
+  console.log('Sorcery sets: ' + [...SORCERY_SETS].join(', '));
 
   // Merge into whatever's already there -- a card this run fails to reach
   // (error, or the run gets cut off) keeps its last known price instead of
@@ -428,6 +473,14 @@ async function main() {
   }
 
   await browser.close();
+
+  /* With the search kept to Sorcery there should be none of these: a set named here that is Sorcery's after all
+     (box toppers filed under a set of their own, say) belongs in SORCERY_SETS's reading, and says so */
+  const _os = Object.keys(OTHER_GAMES.sets).sort((a, b) => OTHER_GAMES.sets[b] - OTHER_GAMES.sets[a]);
+  console.log('Tiles of this card\'s name set aside as no Sorcery set\'s: ' + OTHER_GAMES.tiles +
+    (_os.length ? ' (by set: ' + _os.slice(0, 40).map((k) => k + ' ' + OTHER_GAMES.sets[k]).join(' | ') + ')' : ''));
+  console.log('Cards with no Sorcery tile: ' + OTHER_GAMES.cards.length +
+    (OTHER_GAMES.cards.length ? ' (' + OTHER_GAMES.cards.slice(0, 60).join(' | ') + ')' : ''));
 
   fs.writeFileSync(OUT_FILE, JSON.stringify(results, null, 2));
   console.log('Done. ' + found + ' found (' + foilFound + ' with foil), ' + notFound + ' not found on TCGPlayer, ' + failed + ' failed, ' + cards.length + ' total cards. Wrote ' + OUT_FILE + '.');
